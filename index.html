@@ -27,11 +27,7 @@
         </div>
 
         <!-- Bloco Central: Título e Botão Começar -->
-        <div class="max-w-3xl mx-auto flex flex-col items-center space-y-5 sm:space-y-8 my-auto">
-            <div class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-slate-800/70 border border-slate-700/80 text-[11px] sm:text-xs font-medium text-sky-400 tracking-wide">
-                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-                Laboratório Interativo de Cortes Cônicos
-            </div>
+        <div class="flex flex-col items-center gap-4 sm:gap-5 max-w-[600px]">
 
             <h1 class="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight text-white">
                 Círculo, Elipse,<br />
@@ -118,6 +114,7 @@
 
                 <!-- Centro-Esquerda: Área do Cone 3D + Folha de Corte Clicável -->
                 <div id="canvas-3d-wrapper" class="glass-panel flex-1 h-[340px] sm:h-[440px] lg:min-h-[500px] flex flex-col justify-between relative group">
+                
                     
                     <!-- Instrução flutuante superior no canvas (adaptada para mobile e desktop) -->
                     <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex flex-wrap justify-between items-center gap-1.5 pointer-events-none z-10">
@@ -148,11 +145,8 @@
                 <!-- Canto Inferior Esquerdo: Botão "* Dicas" -->
                 <div class="flex items-center justify-between gap-2">
                     <button id="btn-tips" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/60 text-amber-300 font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-md shrink-0">
-                        <span>* Dicas</span>
+                        <span>Dicas</span>
                     </button>
-                    <span class="text-[11px] sm:text-xs text-slate-500 text-right">
-                        Toque diretamente na folha que corta o cone para abri-la.
-                    </span>
                 </div>
             </div>
 
@@ -301,7 +295,7 @@
         <div class="glass-panel w-full max-w-2xl max-h-[90dvh] flex flex-col p-4 sm:p-7 border-slate-700 shadow-2xl relative">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3 sm:pb-4 mb-4 shrink-0">
                 <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs sm:text-sm shrink-0">* Dicas</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs sm:text-sm shrink-0">Dicas</span>
                     <h3 class="text-base sm:text-xl font-bold text-white leading-snug">Como reconhecer cada cônica?</h3>
                 </div>
                 <button id="btn-close-tips" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer shrink-0" aria-label="Fechar dicas">
