@@ -112,17 +112,15 @@
                     </div>
                 </div>
 
-                <!-- Centro-Esquerda: Área do Cone 3D + Folha de Corte Clicável -->
-                <div id="canvas-3d-wrapper" class="glass-panel flex-1 h-[340px] sm:h-[440px] lg:min-h-[500px] flex flex-col justify-between relative group">
-                
+                <!-- Centro-Esquerda: Área do Cone 3D ampliada para formato quadrado no celular -->
+                <div id="canvas-3d-wrapper" class="glass-panel lg:flex-1 h-[490px] sm:h-[480px] lg:h-auto lg:min-h-[520px] flex flex-col justify-between relative group">
                     
-                    <!-- Instrução flutuante superior no canvas (adaptada para mobile e desktop) -->
-                    <div class="absolute top-2.5 left-2.5 right-2.5 sm:top-3.5 sm:left-3.5 sm:right-3.5 flex flex-wrap justify-between items-center gap-1.5 pointer-events-none z-10">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] sm:text-[11px] text-slate-300 backdrop-blur-md">
-                            <span class="sm:hidden">Arraste p/ girar • Pinça p/ zoom</span>
-                            <span class="hidden sm:inline">Arraste para girar o cone 3D • Scroll para zoom</span>
+                    <!-- Instrução flutuante superior no canvas (oculta em telas menores) -->
+                    <div class="hidden sm:flex absolute top-3.5 left-3.5 right-3.5 flex-wrap justify-between items-center gap-1.5 pointer-events-none z-10">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] text-slate-300 backdrop-blur-md">
+                            Arraste para girar o cone 3D • Scroll para zoom
                         </span>
-                        <span id="plane-angle-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[10px] sm:text-[11px] mono-font text-sky-400 backdrop-blur-md">
+                        <span id="plane-angle-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] mono-font text-sky-400 backdrop-blur-md">
                             Plano Horizontal (θ = 0°)
                         </span>
                     </div>
@@ -142,7 +140,7 @@
                     </div>
                 </div>
 
-                <!-- Canto Inferior Esquerdo: Botão "* Dicas" -->
+                <!-- Canto Inferior Esquerdo: Botão "Dicas" -->
                 <div class="flex items-center justify-between gap-2">
                     <button id="btn-tips" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/60 text-amber-300 font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-md shrink-0">
                         <span>Dicas</span>
@@ -237,7 +235,7 @@
             <!-- Corpo do Modal: Canvas 2D Interativo + Controles de Propriedades -->
             <div class="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-y-auto">
                 
-                <!-- Visualização 2D Ampliada da Folha (altura fixa garantida no mobile) -->
+                <!-- Visualização 2D Ampliada da Folha -->
                 <div class="lg:col-span-7 p-3.5 sm:p-6 flex flex-col items-center justify-center bg-slate-950/60 relative">
                     <div class="w-full h-[260px] sm:h-[360px] lg:h-[400px] flex items-center justify-center relative rounded-2xl border border-slate-800/90 bg-[#070b14] overflow-hidden shadow-inner">
                         <canvas id="canvas-2d-sheet" class="w-full h-full block"></canvas>
@@ -289,7 +287,7 @@
 
 
     <!-- ==========================================================================
-         MODAL / OVERLAY 2: DICAS DE RECONHECIMENTO ("* Dicas")
+         MODAL / OVERLAY 2: DICAS DE RECONHECIMENTO ("Dicas")
          ========================================================================== -->
     <div id="tips-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
         <div class="glass-panel w-full max-w-2xl max-h-[90dvh] flex flex-col p-4 sm:p-7 border-slate-700 shadow-2xl relative">
