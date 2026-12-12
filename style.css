@@ -1,152 +1,167 @@
-        /* ==========================================================================
-           1. VARIÁVEIS E ESTILOS BASE (DESIGN TOKENS)
-           ========================================================================== */
-        :root {
-            --bg-primary: #090d16;
-            --bg-secondary: #111827;
-            --bg-card: rgba(17, 24, 39, 0.78);
-            --border-subtle: rgba(148, 163, 184, 0.16);
-            --border-highlight: rgba(56, 189, 248, 0.45);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-conic: #38bdf8; /* Atualizado dinamicamente por cônica */
-        }
+/* ==========================================================================
+   1. VARIÁVEIS E ESTILOS BASE (DESIGN TOKENS)
+   ========================================================================== */
+:root {
+    --bg-primary: #090d16;
+    --bg-secondary: #111827;
+    --bg-card: rgba(17, 24, 39, 0.78);
+    --border-subtle: rgba(148, 163, 184, 0.16);
+    --border-highlight: rgba(56, 189, 248, 0.45);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-conic: #38bdf8;
+}
 
-        * {
-            box-sizing: border-box;
-            user-select: none;
-        }
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.07) 0%, transparent 40%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-        }
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    min-height: 100dvh;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.07) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
 
-        .math-font {
-            font-family: 'STIX Two Math', 'Times New Roman', serif;
-        }
+/* Trava o scroll do body apenas enquanto a Tela 1 estiver ativa */
+body.intro-locked {
+    height: 100dvh;
+    overflow: hidden;
+}
 
-        .mono-font {
-            font-family: 'JetBrains Mono', monospace;
-        }
+.math-font {
+    font-family: 'STIX Two Math', 'Times New Roman', serif;
+}
 
-        /* Painéis estilo vidro acadêmico moderno */
-        .glass-panel {
-            background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 1rem;
-            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
-            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-        }
+.mono-font {
+    font-family: 'JetBrains Mono', monospace;
+}
 
-        .glass-panel:hover {
-            border-color: rgba(148, 163, 184, 0.28);
-        }
+/* Painéis estilo vidro acadêmico moderno */
+.glass-panel {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-        /* Animações suaves de transição de telas */
-        .screen {
-            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+.glass-panel:hover {
+    border-color: rgba(148, 163, 184, 0.28);
+}
 
-        .screen-hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(0.98);
-            position: absolute;
-            inset: 0;
-        }
+/* Animações suaves de transição de telas sem vazar altura */
+.screen {
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-        .screen-active {
-            opacity: 1;
-            pointer-events: auto;
-            transform: scale(1);
-            position: relative;
-        }
+.screen-hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
 
-        /* Estilização do Canvas 3D */
-        #canvas-3d-wrapper {
-            cursor: grab;
-            position: relative;
-            overflow: hidden;
-        }
+.screen-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    position: relative;
+}
 
-        #canvas-3d-wrapper:active {
-            cursor: grabbing;
-        }
+/* Tela 1 travada exatamente na altura visível real do celular (100dvh) */
+#screen-intro {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+}
 
-        #three-canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
+/* Estilização do Canvas 3D: touch-action: none impede que o celular role a tela ao girar o cone */
+#canvas-3d-wrapper {
+    cursor: grab;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: contain;
+}
 
-        /* Dropdown customizado conforme esboço (CÍRCULO v) */
-        .custom-select-btn {
-            background: rgba(15, 23, 42, 0.9);
-            border: 1.5px solid var(--accent-conic);
-            box-shadow: 0 0 20px -5px var(--accent-conic);
-            transition: all 0.25s ease;
-        }
+#canvas-3d-wrapper:active {
+    cursor: grabbing;
+}
 
-        .custom-select-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.1);
-        }
+#three-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
 
-        /* Frações matemáticas limpas */
-        .fraction {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            vertical-align: middle;
-            margin: 0 0.25rem;
-        }
+/* Dropdown customizado conforme esboço (CÍRCULO v) */
+.custom-select-btn {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid var(--accent-conic);
+    box-shadow: 0 0 20px -5px var(--accent-conic);
+    transition: all 0.25s ease;
+}
 
-        .fraction-num {
-            border-bottom: 1.5px solid currentColor;
-            padding: 0 0.35rem 0.15rem;
-            line-height: 1.1;
-        }
+.custom-select-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
 
-        .fraction-den {
-            padding: 0.15rem 0.35rem 0;
-            line-height: 1.1;
-        }
+/* Frações matemáticas limpas */
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.2rem;
+}
 
-        /* Scrollbar discreta */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.4);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.25);
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.45);
-        }
+.fraction-num {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 0.3rem 0.12rem;
+    line-height: 1.1;
+}
 
-        /* Pulso sutil na dica de clique na folha 3D */
-        @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
-        }
-        .pulse-hint {
-            animation: pulseGlow 2.5s infinite;
-        }
+.fraction-den {
+    padding: 0.12rem 0.3rem 0;
+    line-height: 1.1;
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.45);
+}
+
+/* Pulso sutil na dica de clique na folha 3D */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+}
+.pulse-hint {
+    animation: pulseGlow 2.5s infinite;
+}
